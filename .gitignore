@@ -1,0 +1,7 @@
+# Vecchio sito: contiene dump DB con dati personali, fatture, IBAN, password e credenziali in chiaro
+legacy/
+# Dati di lavoro (DB convertito, HTML scaricato)
+work/
+# Immagini esportate (pesanti, rigenerabili con tools/build_export.py)
+export/media/
+__pycache__/
