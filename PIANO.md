@@ -119,6 +119,25 @@ Entrambi costano circa la metà di Ionos. Il dominio può restare su Ionos (si c
 
 Fonti: [Aruba – trasferimento dominio](https://guide.aruba.it/hosting-e-domini/gestione-domini/trasferimento-dominio/attuale-provider-ad-aruba), [Aruba – DNS per domini esterni](https://guide.aruba.it/hosting-e-domini/gestione-dns/caratteristiche-e-accesso/cosa-e-a-cosa-serve), [Google – record MX](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace?hl=it), [Google – evitare problemi con gli MX](https://knowledge.workspace.google.com/admin/domains/avoid-issues-when-changing-mx-records?hl=it), [Google – trasferire il dominio](https://support.google.com/a/answer/171715?hl=it).
 
+### 3.3 Stato attuale e DNSSEC
+
+**Stato al 21/12/2026:**
+- Il trasferimento è completato: registrar e DNS sono su **Aruba**, il dominio scade il 16/12/2027.
+- L'email Google funziona ed è autenticata, verificata con una mail di prova: **DKIM pass** (selettore `google`), **SPF pass**, **DMARC pass**.
+- La chiave DKIM non va rigenerata in Google Admin senza aggiornare subito il record `google._domainkey`.
+
+**DNSSEC:** da attivare in Aruba → Gestione dominio → DNSSEC, quando il nuovo sito è online con i record definitivi.
+Con registrar e DNS entrambi su Aruba, firme e chiavi sono gestite automaticamente.
+
+> ⚠️ **Avvertenza DNSSEC.** Prima di **qualsiasi** cambio di nameserver (es. passaggio a Cloudflare) o trasferimento del dominio a un altro registrar:
+> 1. **disattivare il DNSSEC** dal pannello Aruba;
+> 2. **aspettare almeno 48 ore**, perché i record DS spariscano dalle cache del registro .it e dei resolver;
+> 3. solo allora cambiare NS o avviare il trasferimento, poi eventualmente riattivare il DNSSEC presso il nuovo gestore.
+>
+> Se si salta questo passaggio, il dominio risulta "non valido" per i resolver che verificano il DNSSEC (Google, Cloudflare e molti provider). **Sito ed email smettono di funzionare insieme** finché la situazione non viene corretta.
+
+Dopo l'attivazione, conviene verificare la catena con [DNSViz](https://dnsviz.net/d/makerstation.it/dnssec/) o [Verisign DNSSEC Debugger](https://dnssec-debugger.verisignlabs.com/makerstation.it).
+
 ## 4. WordPress: tema e design
 
 **Tema:** **Twenty Twenty-Five** (tema a blocchi ufficiale, gratuito, mantenuto da WordPress), personalizzato da *Aspetto → Editor*: colori, font, header e footer. Niente page builder: è più facile da mantenere per dei volontari, più leggero e non ha versioni "Pro" a pagamento.
