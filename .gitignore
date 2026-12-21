@@ -5,3 +5,5 @@ work/
 # Immagini esportate (pesanti, rigenerabili con tools/build_export.py)
 export/media/
 __pycache__/
+# Script locale per riprendere la sessione di Claude Code
+resume_claude.bat
