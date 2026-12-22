@@ -163,10 +163,33 @@ Su un bottone verde brand va il testo `#1D2414` (contrasto 7:1), non il bianco.
 
 **Plugin minimi:** WordPress Importer, Redirection, un modulo contatti (Contact Form 7 o WPForms Lite), UpdraftPlus (backup), un anti-spam per il modulo. Il banner cookie non serve se non si usano Analytics o embed di terze parti.
 
-## 5. Prossimi passi
+## 5. Sito nuovo su Aruba (stato al 22/12/2026)
 
-1. Decidere l'hosting e attivarlo (oppure sistemare l'installazione Ionos e aggiornare PHP alla 8.3).
-2. Installare WordPress e il tema, poi importare `makerstation-wordpress.xml` **mentre il vecchio sito è ancora online**.
-3. Rivedere i contenuti, impostare colori e font, creare la home.
-4. Importare `redirect.csv` in Redirection, poi spostare i DNS di www (lasciando invariati gli MX di Google).
-5. Spegnere il vecchio server e avvisare 3pix delle webshell.
+Hosting **WordPress gestito Aruba**, sito pubblico su https://www.makerstation.it. Il configuratore AI di Aruba (Extendify) aveva pubblicato pagine con dati inventati; tutto è stato sistemato via API REST.
+
+**Accesso via API**: Application Password di un amministratore, salvata in un file `*.env` locale (escluso da git) con `WP_USER` e `WP_APP_PASSWORD`. Usare sempre `https://www.makerstation.it` (senza `www` il redirect fa perdere l'autenticazione).
+
+**Fatto**
+- Pagine finte del configuratore (Servizi, Prenotazione, Informazioni, Contatti, pagine biglietti), "Hello world!" e "Sample Page" spostate nel cestino. Copia locale dello stato precedente in `work/wp-snapshot-20261222/`.
+- Impostazioni: fuso Europe/Rome, data `j F Y`, settimana da lunedì, commenti e ping chiusi.
+- Tema Twenty Twenty-Five con palette e font del §4 (Bricolage Grotesque + Atkinson Hyperlegible Next, file `.woff2` ospitati sul sito, nessuna chiamata a Google).
+- Import con `tools/import_rest.py` (al posto del file WXR): 7 pagine, 56 articoli con data originale, categorie, immagine in evidenza, galleria e video YouTube, 162 immagini originali. Il vecchio modulo ASP della pagina Contatti è stato rimosso e sostituito dal form WPForms.
+- Home riscritta con contenuti reali, pagina **Notizie** (elenco articoli a griglia), menu principale, piè di pagina con sede, P. IVA, telefono 338 8343704, email e Facebook.
+- Plugin **Redirection**: 301 da tutti i vecchi indirizzi `/ita/...`, da `index.asp?...pag=Blog/<ID>` all'articolo giusto, e regole generiche per `/ita/Blog`, `/ita/Home` e `index.asp`.
+- Plugin disattivati: Extendify, LovedByAI, BeyondSEO, MonsterInsights, Metricool, Lazy Load, Sugar Calendar. Eliminati: Hello Dolly, Charitable.
+
+Comando di import (rilanciabile: lo stato è in `work/import-state.json`):
+
+```
+python -I tools/import_rest.py work/crawl/content.json legacy <file.env> work/import-state.json
+```
+
+## 6. Prossimi passi
+
+1. **Privacy e cookie policy**: la pagina Privacy è ancora in bozza con il testo standard. Configurare LegalBlink (o scrivere il testo) e pubblicarla prima di usare il form contatti.
+2. **WP Mail SMTP**: configurarlo per inviare tramite Google Workspace, così le email del sito superano SPF/DKIM/DMARC. Verificare a chi arrivano le notifiche del form WPForms.
+3. **Autenticazione a due fattori** per gli amministratori (Really Simple Security o plugin Two Factor).
+4. Rivedere i testi delle pagine (Chi siamo, Le nostre attività, Progetti sono fermi a qualche anno fa) e le categorie assegnate automaticamente agli articoli.
+5. Eliminare le foto di repertorio caricate dal configuratore e i plugin disattivati, se non servono.
+6. Attivare DNSSEC su Aruba (vedi §3.3) e, dopo qualche settimana, portare DMARC a `p=quarantine`.
+7. Avvisare 3pix delle webshell sul vecchio server e farlo spegnere.
