@@ -7,3 +7,6 @@ export/media/
 __pycache__/
 # Script locale per riprendere la sessione di Claude Code
 resume_claude.bat
+# Credenziali locali (Application Password WordPress)
+.env
+*.env
